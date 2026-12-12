@@ -2,9 +2,19 @@ import os
 import requests
 import yfinance as yf
 import pandas as pd
+import xml.etree.ElementTree as ET
+from email.utils import parsedate_to_datetime
+from datetime import datetime, timezone, timedelta
 
 BOT_TOKEN = os.environ.get("TELEGRAM_BOT_TOKEN")
 CHAT_ID = os.environ.get("TELEGRAM_CHAT_ID")
+
+DANGER_KEYWORDS = [
+    "public offering", "direct offering", "registered direct",
+    "private placement", "secondary offering", "proposed offering",
+    "pricing of", "at-the-market", "reverse stock split", "reverse split",
+    "delisting", "bankruptcy", "chapter 11", "sec investigation"
+]
 
 def send_telegram(msg):
     if not BOT_TOKEN or not CHAT_ID:
@@ -14,9 +24,10 @@ def send_telegram(msg):
 
 def check_my_stocks():
     if not os.path.exists("my_stocks.txt"):
-        return []
+        return [], []
 
     alerts = []
+    my_tickers = []
     with open("my_stocks.txt", "r", encoding="utf-8") as f:
         lines = [line.strip() for line in f if line.strip() and not line.strip().startswith("#")]
 
@@ -26,6 +37,7 @@ def check_my_stocks():
             if len(parts) < 4:
                 continue
             ticker = parts[0].upper()
+            my_tickers.append(ticker)
             buy_price = float(parts[1])
             stop_loss = float(parts[2])
             take_profit = float(parts[3])
@@ -56,11 +68,11 @@ def check_my_stocks():
         except Exception as e:
             print(f"[보유종목 {line}] 체크 오류: {e}")
 
-    return alerts
+    return alerts, my_tickers
 
 def check_watchlist():
     if not os.path.exists("watchlist.txt"):
-        return []
+        return [], []
 
     with open("watchlist.txt", "r", encoding="utf-8") as f:
         tickers = [line.strip().upper() for line in f if line.strip()]
@@ -97,11 +109,56 @@ def check_watchlist():
         except Exception as e:
             print(f"[워치리스트 {ticker}] 체크 오류: {e}")
 
+    return alerts, tickers
+
+def check_danger_news(tickers):
+    alerts = []
+    now = datetime.now(timezone.utc)
+    cutoff = now - timedelta(minutes=30) # 최근 30분 이내 속보만 감지 (중복 방지)
+
+    for ticker in set(tickers):
+        try:
+            url = f"https://news.google.com/rss/search?q={ticker}+stock&hl=en-US&gl=US&ceid=US:en"
+            res = requests.get(url, timeout=10)
+            if res.status_code != 200:
+                continue
+
+            root = ET.fromstring(res.content)
+            for item in root.findall(".//item")[:5]:
+                title = item.find("title").text or ""
+                pub_date_str = item.find("pubDate").text or ""
+                link = item.find("link").text or ""
+
+                try:
+                    pub_dt = parsedate_to_datetime(pub_date_str)
+                except Exception:
+                    continue
+
+                if pub_dt < cutoff:
+                    continue
+
+                title_lower = title.lower()
+                matched = [kw for kw in DANGER_KEYWORDS if kw in title_lower]
+                if matched:
+                    alerts.append(
+                        f"☢️ [{ticker}] 긴급 악재 감지 ({', '.join(matched)})\n"
+                        f"• 헤드라인: {title}\n"
+                        f"• 링크: {link}"
+                    )
+                    break
+        except Exception as e:
+            print(f"[악재뉴스 {ticker}] 체크 오류: {e}")
+
     return alerts
 
 if __name__ == "__main__":
-    stock_alerts = check_my_stocks()
-    watch_alerts = check_watchlist()
+    stock_alerts, my_tickers = check_my_stocks()
+    watch_alerts, watch_tickers = check_watchlist()
+    danger_alerts = check_danger_news(my_tickers + watch_tickers)
+
+    if danger_alerts:
+        send_telegram("🚨 [NEXUS 긴급 악재 속보 — 즉시 확인]\n\n" + "\n\n".join(danger_alerts))
+        print(f"악재 속보 발송: {len(danger_alerts)}건")
 
     if stock_alerts:
         send_telegram("🚨 [NEXUS 보유종목 손절/익절 알림]\n\n" + "\n\n".join(stock_alerts))
@@ -111,5 +168,5 @@ if __name__ == "__main__":
         send_telegram("📡 [NEXUS 실시간 감시 알림]\n\n" + "\n\n".join(watch_alerts))
         print(f"워치리스트 알림 발송: {len(watch_alerts)}건")
 
-    if not stock_alerts and not watch_alerts:
-        print("특이 시그널 없음 (보유종목 & 워치리스트 정상 감시 완료)")
+    if not (danger_alerts or stock_alerts or watch_alerts):
+        print("특이 시그널 및 악재 없음 (정상 감시 완료)")
