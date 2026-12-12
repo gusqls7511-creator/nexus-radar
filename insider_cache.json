@@ -1,0 +1,182 @@
+{
+  "ETD": {
+    "insiders": 3,
+    "total_usd": 192911,
+    "latest_date": "2026-12-10"
+  },
+  "AVD": {
+    "insiders": 2,
+    "total_usd": 85245,
+    "latest_date": "2026-12-11"
+  },
+  "UEC": {
+    "insiders": 3,
+    "total_usd": 252255,
+    "latest_date": "2026-12-11"
+  },
+  "CWGL": {
+    "insiders": 2,
+    "total_usd": 487662,
+    "latest_date": "2026-12-10"
+  },
+  "USCB": {
+    "insiders": 2,
+    "total_usd": 99930,
+    "latest_date": "2026-12-09"
+  },
+  "BORR": {
+    "insiders": 2,
+    "total_usd": 3000850,
+    "latest_date": "2026-12-09"
+  },
+  "OPAL": {
+    "insiders": 3,
+    "total_usd": 78911,
+    "latest_date": "2026-12-09"
+  },
+  "OSTX": {
+    "insiders": 3,
+    "total_usd": 113900,
+    "latest_date": "2026-12-09"
+  },
+  "BKV": {
+    "insiders": 2,
+    "total_usd": 1083323,
+    "latest_date": "2026-12-09"
+  },
+  "TRBG": {
+    "insiders": 2,
+    "total_usd": 118786,
+    "latest_date": "2026-12-09"
+  },
+  "ELWT": {
+    "insiders": 2,
+    "total_usd": 75299,
+    "latest_date": "2026-11-20"
+  },
+  "CLF": {
+    "insiders": 3,
+    "total_usd": 2316501,
+    "latest_date": "2026-12-10"
+  },
+  "BZUN": {
+    "insiders": 2,
+    "total_usd": 328016,
+    "latest_date": "2026-12-08"
+  },
+  "REI": {
+    "insiders": 4,
+    "total_usd": 351854,
+    "latest_date": "2026-12-09"
+  },
+  "AVTR": {
+    "insiders": 2,
+    "total_usd": 2964094,
+    "latest_date": "2026-12-08"
+  },
+  "HTLM": {
+    "insiders": 2,
+    "total_usd": 428090,
+    "latest_date": "2026-12-07"
+  },
+  "DEI": {
+    "insiders": 2,
+    "total_usd": 1999470,
+    "latest_date": "2026-12-08"
+  },
+  "SRTS": {
+    "insiders": 2,
+    "total_usd": 194930,
+    "latest_date": "2026-11-25"
+  },
+  "LUMN": {
+    "insiders": 3,
+    "total_usd": 406182,
+    "latest_date": "2026-12-08"
+  },
+  "TMS": {
+    "insiders": 3,
+    "total_usd": 966764,
+    "latest_date": "2026-12-04"
+  },
+  "CWBC": {
+    "insiders": 2,
+    "total_usd": 366895,
+    "latest_date": "2026-12-08"
+  },
+  "ABTC": {
+    "insiders": 2,
+    "total_usd": 6426694,
+    "latest_date": "2026-12-03"
+  },
+  "NTRP": {
+    "insiders": 2,
+    "total_usd": 1418512,
+    "latest_date": "2026-12-03"
+  },
+  "RELY": {
+    "insiders": 2,
+    "total_usd": 1188955,
+    "latest_date": "2026-11-30"
+  },
+  "JBS": {
+    "insiders": 2,
+    "total_usd": 9492210,
+    "latest_date": "2026-12-01"
+  },
+  "BHR": {
+    "insiders": 4,
+    "total_usd": 470264,
+    "latest_date": "2026-12-02"
+  },
+  "FIVN": {
+    "insiders": 2,
+    "total_usd": 1783772,
+    "latest_date": "2026-11-27"
+  },
+  "ADEA": {
+    "insiders": 2,
+    "total_usd": 260971,
+    "latest_date": "2026-12-02"
+  },
+  "BMNR": {
+    "insiders": 2,
+    "total_usd": 198767,
+    "latest_date": "2026-12-02"
+  },
+  "GPRE": {
+    "insiders": 5,
+    "total_usd": 437536,
+    "latest_date": "2026-12-02"
+  },
+  "OXBR": {
+    "insiders": 2,
+    "total_usd": 91595,
+    "latest_date": "2026-12-02"
+  },
+  "WKHS": {
+    "insiders": 2,
+    "total_usd": 558739,
+    "latest_date": "2026-11-30"
+  },
+  "ORBS": {
+    "insiders": 2,
+    "total_usd": 130347,
+    "latest_date": "2026-12-02"
+  },
+  "APLD": {
+    "insiders": 2,
+    "total_usd": 1244050,
+    "latest_date": "2026-11-27"
+  },
+  "BKD": {
+    "insiders": 2,
+    "total_usd": 556310,
+    "latest_date": "2026-12-01"
+  },
+  "INR": {
+    "insiders": 2,
+    "total_usd": 363388,
+    "latest_date": "2026-11-25"
+  }
+}
