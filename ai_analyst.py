@@ -66,7 +66,7 @@ def analyze_with_ai(candidates: list[dict]) -> list[dict]:
         raw_text = raw_text.split("\n", 1)[-1].rsplit("```", 1)[0].strip()
 
     parsed = json.loads(raw_text)
-    picks = parsed.get("picks", [])
+    picks = parsed if isinstance(parsed, list) else parsed.get("picks", [])
     picks = [p for p in picks if p.get("ai_score", 0) >= 75]
     picks.sort(key=lambda x: x["ai_score"], reverse=True)
     return picks[:5]
