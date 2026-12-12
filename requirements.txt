@@ -6,3 +6,4 @@ beautifulsoup4
 google-genai
 python-dotenv
 edgartools
+apscheduler
