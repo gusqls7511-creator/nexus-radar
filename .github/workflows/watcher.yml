@@ -1,0 +1,28 @@
+name: NEXUS Real-time Watcher
+
+on:
+  schedule:
+    # 미국 정규장 시간대(UTC 14:30~21:00 = 한국시간 23:30~06:00, 월~금) 15분마다 실행
+    - cron: '*/15 14-21 * * 1-5'
+  workflow_dispatch:
+
+jobs:
+  watch-market:
+    runs-on: ubuntu-latest
+    steps:
+      - name: 코드 불러오기
+        uses: actions/checkout@v4
+
+      - name: 파이썬 설치
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: 필수 패키지 설치
+        run: pip install yfinance pandas requests
+
+      - name: 실시간 VWAP/거래량 감시 실행
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: python watch_once.py
