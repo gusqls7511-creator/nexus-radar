@@ -2,9 +2,12 @@ name: NEXUS Real-time Watcher
 
 on:
   schedule:
-    # 미국 정규장 시간대(UTC 14:30~21:00 = 한국시간 23:30~06:00, 월~금) 15분마다 실행
-    - cron: '*/15 14-21 * * 1-5'
+    # 프리마켓 + 미국 정규장 (UTC 11:00~21:00 = 한국시간 20:00~06:00, 월~금) 15분마다 실행
+    - cron: '*/15 11-21 * * 1-5'
   workflow_dispatch:
+
+permissions:
+  contents: write
 
 jobs:
   watch-market:
@@ -21,8 +24,16 @@ jobs:
       - name: 필수 패키지 설치
         run: pip install yfinance pandas requests
 
-      - name: 실시간 VWAP/거래량 감시 실행
+      - name: 프리마켓/장중 트레일링 스탑 및 급등 감시
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: python watch_once.py
+
+      - name: 트레일링 고점 및 알림 상태 저장
+        run: |
+          git config --local user.email "action@github.com"
+          git config --local user.name "Nexus Bot"
+          git add watch_state.json
+          git diff --quiet && git diff --staged --quiet || git commit -m "Auto-update: watch state"
+          git push
