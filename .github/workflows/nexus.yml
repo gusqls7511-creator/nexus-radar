@@ -6,7 +6,10 @@ on:
     - cron: '30 22 * * 0-5'
     # 매일 한국시간 21:00 (월~금 프리마켓) = UTC 12:00 (월~금)
     - cron: '0 12 * * 1-5'
-  workflow_dispatch: # 수동 즉시 실행 버튼 활성화
+  workflow_dispatch:
+
+permissions:
+  contents: write
 
 jobs:
   run-nexus:
@@ -32,3 +35,11 @@ jobs:
         run: |
           python learner.py
           python main.py --now
+
+      - name: 학습 데이터 및 워치리스트 자동 저장
+        run: |
+          git config --local user.email "action@github.com"
+          git config --local user.name "Nexus Bot"
+          git add .
+          git diff --quiet && git diff --staged --quiet || git commit -m "Auto-update: scan & learning data"
+          git push
