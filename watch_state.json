@@ -1,5 +1,8 @@
 {
   "date": "2026-12-14",
-  "peaks": {},
+  "peaks": {
+    "DDI": 16.17,
+    "PMTS": 27.07
+  },
   "sent_alerts": []
 }
