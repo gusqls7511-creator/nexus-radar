@@ -4,5 +4,7 @@
     "DDI": 16.23,
     "PMTS": 28.3
   },
-  "sent_alerts": []
+  "sent_alerts": [
+    "WL_DDI"
+  ]
 }
