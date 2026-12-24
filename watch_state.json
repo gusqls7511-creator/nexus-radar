@@ -1,12 +1,11 @@
 {
-  "date": "2026-12-23",
+  "date": "2026-12-24",
   "peaks": {
     "DDI": 16.25,
     "PMTS": 28.3
   },
   "sent_alerts": [
-    "WL_DDI",
-    "WL_PMTS",
-    "WL_JBS"
+    "WL_JBS",
+    "WL_PMTS"
   ]
 }
