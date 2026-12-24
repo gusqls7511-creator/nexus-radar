@@ -6,6 +6,7 @@
   },
   "sent_alerts": [
     "WL_JBS",
-    "WL_PMTS"
+    "WL_PMTS",
+    "WL_DDI"
   ]
 }
