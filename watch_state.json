@@ -1,10 +1,8 @@
 {
-  "date": "2026-12-30",
+  "date": "2026-12-31",
   "peaks": {
     "DDI": 16.3737,
     "PMTS": 28.91
   },
-  "sent_alerts": [
-    "WL_DDI"
-  ]
+  "sent_alerts": []
 }
