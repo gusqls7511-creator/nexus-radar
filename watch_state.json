@@ -6,6 +6,7 @@
   },
   "sent_alerts": [
     "SL_PMTS",
-    "WL_DDI"
+    "WL_DDI",
+    "WL_GVH"
   ]
 }
