@@ -5,6 +5,7 @@
     "PMTS": 28.91
   },
   "sent_alerts": [
-    "SL_PMTS"
+    "SL_PMTS",
+    "WL_DDI"
   ]
 }
